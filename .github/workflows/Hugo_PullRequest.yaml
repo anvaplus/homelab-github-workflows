@@ -1,4 +1,4 @@
-name: Hugo Merge Request Validation
+name: Hugo Pull Request Validation
 
 on:
   workflow_call:

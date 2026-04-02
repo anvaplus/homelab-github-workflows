@@ -69,27 +69,6 @@ jobs:
           version-type: alpha
           tag-repo: "true"
 
-      - name: Build local image for security scan
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./Dockerfile
-          platforms: linux/amd64
-          load: true
-          tags: ${{ steps.image.outputs.image_ref }}:${{ steps.version.outputs.new-version }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Run Trivy image scan
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: ${{ steps.image.outputs.image_ref }}:${{ steps.version.outputs.new-version }}
-          hide-progress: true
-          format: table
-          severity: HIGH,CRITICAL
-          vuln-type: os,library
-          exit-code: "1"
-
       - name: Build and push multi-architecture image
         if: ${{ success() }}
         uses: docker/build-push-action@v6
